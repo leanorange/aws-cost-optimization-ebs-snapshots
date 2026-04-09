@@ -35,7 +35,7 @@ Amazon EventBridge (daily cron trigger)
 
 ---
 
-## Tech Stack
+## Services Used
 
 | Service | Purpose |
 |---|---|
@@ -58,11 +58,10 @@ Amazon EventBridge (daily cron trigger)
 
 ---
 
-## Project Demo 
+## Project 
 
-### Step 1 — Lambda Function Code
+### Lambda Function Code
 
-The function is written in Python using `boto3` to interact with AWS EC2 APIs.
 It fetches all snapshots, cross-checks them against active volumes and instances, and deletes the stale ones.
 
 ![Lambda Function Code](screenshots/lamdaFunction.png)
@@ -71,16 +70,16 @@ It fetches all snapshots, cross-checks them against active volumes and instances
 
 ### Step 2 — IAM Permissions (Least Privilege)
 
-Only the exact 4 permissions needed are granted to the Lambda execution role.
+Only 4 permissions needed are granted to the Lambda execution role.
 
 ![IAM Permissions Policy](screenshots/IAM_Permissions_Policy.png)
 
 
 ---
 
-### Step 3 — Test Scenario Setup: EC2 Running with Snapshot
+### Test Scenario Setup: EC2 Running with Snapshot
 
-A test EC2 instance (`test-ec2`) is launched and a snapshot (`test-snapshot`) is taken of its volume — simulating a real developer workflow.
+A test EC2 instance (`test-ec2`) is launched and a snapshot (`test-snapshot`) is taken of its volume.
 
 ![EC2 Instance Running](screenshots/EC2_Instance_Running.png)
 ![Snapshot of EC2](screenshots/Snapshot_of_EC2.png)
@@ -89,7 +88,7 @@ A test EC2 instance (`test-ec2`) is launched and a snapshot (`test-snapshot`) is
 
 ### Step 4 — Test Execution (EC2 Still Running — Snapshot Should NOT Be Deleted)
 
-Lambda is triggered while the EC2 is still running. The snapshot is correctly preserved because its volume is still attached to an active instance.
+Lambda is triggered while the EC2 is still running. The snapshot is preserved because its volume is still attached to an active instance.
 
 ![Test Execution When EC2 is Running](screenshots/Test_Execution_When_EC2_is_Running.png)
 
@@ -99,7 +98,7 @@ Lambda is triggered while the EC2 is still running. The snapshot is correctly pr
 
 ### Step 5 — EC2 Instance Terminated
 
-The EC2 instance is terminated (simulating a developer who cleaned up their instance but forgot the snapshot).
+The EC2 instance is terminated (Terminated instance but forgot the snapshot).
 
 ![EC2 Instance Terminated](screenshots/EC2_Instance_Terminated.png)
 
@@ -124,7 +123,7 @@ The snapshots page confirms the stale snapshot has been successfully removed.
 
 ### Step 8 — Automated Daily Trigger via EventBridge
 
-The Lambda function is scheduled to run automatically every day using Amazon EventBridge, so no manual intervention is needed.
+The Lambda function is scheduled to run automatically every day using Amazon EventBridge.
 
 ![EventBridge Rule Daily Trigger](screenshots/EventBridge_Rule-_Daily_Trigger_Cron.png)
 
