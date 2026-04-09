@@ -30,7 +30,7 @@ Amazon EventBridge (daily cron trigger)
   │  → Is that volume attached to EC2?  │
   └─────────────────────────────────────┘
             ↓
-    Delete stale snapshots ✅
+    Delete stale snapshots 
 ```
 
 ---
